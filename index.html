@@ -16,23 +16,37 @@ nav{display:flex;gap:6px;margin:12px 0}nav button{margin:0;padding:11px 0}nav .o
 #gauge:before{content:"";position:absolute;left:45%;width:10%;height:100%;background:#35d0ba55}#needle{position:absolute;left:50%;width:4px;margin-left:-2px;height:100%;background:#fff}
 #bpmv{font-size:80px;font-weight:800}input[type=range]{width:100%}#beats{display:flex;gap:10px;justify-content:center;margin:16px}#beats i{width:22px;height:22px;border-radius:50%;background:#2b344d}#beats i.on{background:#35d0ba}
 .row{display:flex;gap:8px}select{font:inherit}
-</style></head><body><main>
-<h1>QueTom</h1>
-<nav><button data-t="tom" class="on">Tom</button><button data-t="af">Afinador</button><button data-t="met">Metrônomo</button></nav>
-<div id="tom"><div id="dial"><div><div id="key">--</div><div id="mode"></div></div></div>
-<p id="status">Toque em Ouvir e toque ou cante por uns 10 segundos.</p>
-<button id="go">Ouvir microfone</button>
-<button id="reset">Nova música (zerar)</button>
-<section><meter id="vol" max="0.2" value="0"></meter><p>Nota agora: <b id="note">--</b></p><p id="alt"></p></section>
-<section><p>Acordes tocados</p><div id="count">--</div><p>Progressão</p><div id="prog">--</div></section>
-<section><p>Acordes do campo harmônico</p><div id="field"></div></section>
-<section><p>Notas ouvidas</p><div id="bars"></div></section>
-<p>Referência Lá = <input id="a4" type="number" value="440" min="415" max="466"> Hz</p>
-</div>
-<div id="af" hidden><div id="tn">--</div><p id="th">Toque uma corda ou nota por vez.</p><div id="gauge"><div id="needle"></div></div><button id="go2">Ouvir microfone</button></div>
-<div id="met" hidden><div id="bpmv">100</div><p>BPM</p><input id="bpm" type="range" min="40" max="220" value="100">
+body{background:#0B0B14}main{padding-bottom:90px}header{display:flex;justify-content:space-between;align-items:center}
+.pro{border:1px solid #22D3EE;color:#22D3EE;border-radius:20px;padding:4px 10px;font-size:12px}section{background:#161627;border:1px solid #26263D}
+nav{position:fixed;left:0;right:0;bottom:0;margin:0;padding:8px 6px;background:#0E0E1A;gap:2px}nav button{font-size:12px;background:none;flex:1}
+#go,#play,#go2,nav .on{background:linear-gradient(90deg,#A855F7,#6366F1,#22D3EE)}#dial{width:200px;height:200px}#key{font-size:44px}
+.row{align-items:center}.row>*{flex:1}#str button{padding:10px 0}input:not([type]),#ytu,#q,#song{width:100%;padding:12px;margin-top:8px}
+.grid,#field{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}#deg p{margin:8px 0;color:#fff}#deg b{color:#22C55E}iframe{width:100%;aspect-ratio:16/9;border:0}a{color:#22D3EE}
+</style></head><body><main><header><h1 id="home">QueTom</h1><span class="pro">PRO LIBERADO</span></header>
+<div id="ini" class="scr"><section><p>Desafio diário: que nota é essa?</p><button id="dplay">Ouvir nota</button><div id="dopt" class="row"></div></section>
+<section id="stats"></section><div class="row"><button data-s="af">Afinador</button><button data-s="met">Metrônomo</button></div></div>
+<div id="tom" class="scr" hidden><div class="row"><p id="status">Pronto para ouvir</p><select id="a4"><option value="440">440 Hz</option><option value="432">432 Hz</option><option value="442">442 Hz</option></select></div>
+<button id="reset">Zerar / Nova música</button>
+<div id="dial"><div><div id="key">--</div><div id="mode"></div></div></div><p id="alt"></p>
+<section><p>Progressões por grau</p><div id="deg">Aguardando o tom</div></section>
+<section><p>Últimos acordes</p><div id="prog">--</div><div id="field"></div><div id="bars"></div><p>Nota: <b id="note">--</b></p></section>
+<p><label><input type="checkbox" id="yt"> Modo YouTube</label> &nbsp; <label><input type="checkbox" id="rec"> Modo Gravação</label></p>
+<div id="ytbox" hidden><input id="ytu" placeholder="Cole o link (precisa de internet)"><div id="ytp"></div></div><div id="recs"></div>
+<meter id="vol" max="0.2" high="0.18" value="0"></meter><p id="clip"></p><button id="go">Ouvir microfone</button>
+<details><summary>Contagem dos acordes</summary><div id="count">--</div></details></div>
+<div id="af" class="scr" hidden><select id="inst"></select><div id="str" class="row"></div>
+<div id="tn">--</div><p id="th">Modo automático. Toque uma corda.</p><div id="gauge"><div id="needle"></div></div><p>-50 cents · 0 · +50 cents</p><button id="go2">Ouvir microfone</button></div>
+<div id="met" class="scr" hidden><div id="bpmv">100</div><p>BPM</p><input id="bpm" type="range" min="40" max="220" value="100">
 <div class="row"><button id="less">−1</button><button id="more">+1</button><button id="tap">Marcar tempo</button></div>
-<p>Tempos por compasso <select id="sig"><option>2<option>3<option selected>4<option>6</select></p><div id="beats"></div><button id="play">Iniciar metrônomo</button></div>
+<p>Compasso <select id="sig"><option>2<option>3<option selected>4<option>6</select> Subdivisão <select id="sub"><option>1<option>2<option>3<option>4</select></p>
+<p><label><input type="checkbox" id="acc" checked> Acento no 1º tempo</label></p><div id="beats"></div><button id="play">Iniciar metrônomo</button></div>
+<div id="ana" class="scr" hidden><button data-a="rec">Gravação</button><label class="btn">Arquivo de áudio (toca no alto-falante)<input id="file" type="file" accept="audio/*" hidden></label><audio id="pl" controls hidden></audio>
+<button data-a="yt">YouTube</button><button disabled>Separador de faixas (em breve)</button><button disabled>Faixas instrumentais (em breve)</button></div>
+<div id="apr" class="scr" hidden><section><p>Campo harmônico e círculo das quintas</p><select id="ct"></select><p id="fifth"></p><div id="cf" class="grid"></div></section>
+<p>Em breve: Violão, Teclado, Partituras, Mapa de acordes, Composição e Desafios da comunidade.</p></div>
+<div id="rep" class="scr" hidden><input id="q" placeholder="Buscar músicas"><select id="set"><option>Favoritos<option>Cifras QueTom<option>Harpa Cristã</select>
+<input id="song" placeholder="Nome da música e tom"><button id="add">Adicionar</button><div id="songs"></div></div>
+<nav><button data-s="ini">Início</button><button data-s="tom">Ao vivo</button><button data-s="ana">Análise</button><button data-s="apr">Aprender</button><button data-s="rep">Repertório</button></nav>
 </main><script>
 const $=id=>document.getElementById(id);
 const PC=['Dó','Dó♯','Ré','Mi♭','Mi','Fá','Fá♯','Sol','Sol♯','Lá','Si♭','Si'];
@@ -89,8 +103,7 @@ function tick(){
   const A=+$('a4').value||440,midi=f=>69+12*Math.log2(f/A);
   const f0=pitch(wave,ctx.sampleRate);
   if(f0){const m=midi(f0),r=Math.round(m),c=Math.round((m-r)*100);$('note').textContent=`${PC[(r%12+12)%12]}${Math.floor(r/12)-1} (${c>0?'+':''}${c} cents)`;
-    $('tn').textContent=PC[(r%12+12)%12];$('needle').style.left=50+c+'%';
-    $('th').textContent=`${f0.toFixed(1)} Hz, ${Math.abs(c)<=5?'afinado':c<0?'baixo: aperte a corda':'alto: afrouxe a corda'}`}
+    tune(f0)}
   if(tab!=='tom')return;
   const db=new Float32Array(an.frequencyBinCount);an.getFloatFrequencyData(db);
   const hz=ctx.sampleRate/an.fftSize,frame=Array(12).fill(0);let top=-200;
@@ -143,11 +156,11 @@ let beat=0,next=0,mt=null,taps=[];
 const dots=()=>$('beats').innerHTML='<i></i>'.repeat(+$('sig').value);
 function click(){
   while(next<ctx.currentTime+.12){
-    const n=beat%+$('sig').value,o=ctx.createOscillator(),g=ctx.createGain();
-    o.frequency.value=n?900:1500;g.gain.setValueAtTime(.6,next);g.gain.exponentialRampToValueAtTime(.001,next+.05);
+    const d=+$('sub').value,x=beat%d,n=Math.floor(beat/d)%+$('sig').value,o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.value=x?600:(n||!$('acc').checked)?900:1500;g.gain.setValueAtTime(.6,next);g.gain.exponentialRampToValueAtTime(.001,next+.05);
     o.connect(g).connect(ctx.destination);o.start(next);o.stop(next+.06);
     setTimeout(()=>mt&&[...$('beats').children].forEach((e,i)=>e.className=i===n?'on':''),(next-ctx.currentTime)*1000);
-    next+=60/+$('bpm').value;beat++;
+    next+=60/+$('bpm').value/d;beat++;
   }
 }
 function metStop(){clearInterval(mt);mt=null;dots();$('play').textContent='Iniciar metrônomo'}
@@ -156,12 +169,6 @@ const setBpm=v=>{$('bpm').value=v;$('bpmv').textContent=$('bpm').value};
 $('bpm').oninput=()=>setBpm($('bpm').value);$('less').onclick=()=>setBpm(+$('bpm').value-1);$('more').onclick=()=>setBpm(+$('bpm').value+1);
 $('tap').onclick=()=>{const t=performance.now();if(t-taps[taps.length-1]>2000)taps=[];taps.push(t);taps=taps.slice(-5);if(taps.length>1)setBpm(Math.round(60000*(taps.length-1)/(t-taps[0])))};
 $('sig').onchange=()=>{beat=0;dots()};dots();
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
-  tab=b.dataset.t;cand='';
-  document.querySelectorAll('nav button').forEach(x=>x.className=x===b?'on':'');
-  ['tom','af','met'].forEach(i=>$(i).hidden=i!==tab);
-  if(tab==='met'){if(timer)stop()}else if(mt)metStop();
-});
 reset();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script></body></html>
+</script><script src="app.js"></script></body></html>
